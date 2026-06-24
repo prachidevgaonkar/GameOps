@@ -1,0 +1,764 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap');
+
+  :root {
+    --space-bg: #0a0e1a;
+    --card-bg: #111827;
+    --card-border: rgba(99,179,237,0.18);
+    --accent: #63b3ed;
+    --accent2: #76e4b0;
+    --accent3: #f6ad55;
+    --accent4: #fc8181;
+    --accent5: #b794f4;
+    --text: #e2e8f0;
+    --muted: #718096;
+    --pill-bg: rgba(99,179,237,0.12);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  .wrap {
+    background: var(--space-bg);
+    font-family: 'Space Grotesk', sans-serif;
+    color: var(--text);
+    padding: 0 0 48px;
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .stars {
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0; pointer-events: none;
+    background-image:
+      radial-gradient(1px 1px at 10% 20%, rgba(255,255,255,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 25% 70%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 40% 15%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 55% 85%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 70% 40%, rgba(255,255,255,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 80% 60%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 90% 25%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 15% 50%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 60% 55%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 33% 88%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 48% 33%, rgba(180,200,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 77% 12%, rgba(180,220,255,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 5% 90%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 93% 78%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(2px 2px at 50% 5%, rgba(255,255,255,0.6) 0%, transparent 100%);
+  }
+
+  .hero {
+    text-align: center;
+    padding: 56px 24px 40px;
+    position: relative;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    border-radius: 20px;
+    padding: 4px 14px;
+    margin-bottom: 18px;
+    opacity: 0.85;
+  }
+
+  .hero h1 {
+    font-size: 38px;
+    font-weight: 700;
+    line-height: 1.15;
+    background: linear-gradient(120deg, #63b3ed 0%, #76e4b0 50%, #b794f4 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 14px;
+  }
+
+  .hero-sub {
+    font-size: 15px;
+    color: var(--muted);
+    max-width: 480px;
+    margin: 0 auto 28px;
+    line-height: 1.65;
+  }
+
+  .xp-bar-wrap {
+    max-width: 420px;
+    margin: 0 auto;
+  }
+
+  .xp-label {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+
+  .xp-track {
+    height: 8px;
+    background: rgba(99,179,237,0.12);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .xp-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #63b3ed, #76e4b0);
+    border-radius: 4px;
+    transition: width 1.8s cubic-bezier(.22,1,.36,1);
+  }
+
+  .content {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 0 20px;
+    position: relative;
+  }
+
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+    opacity: 0.75;
+  }
+
+  .section-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 10px;
+  }
+
+  .prose {
+    font-size: 15px;
+    color: #a0aec0;
+    line-height: 1.75;
+    margin-bottom: 28px;
+  }
+
+  .intro-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 24px 28px;
+    margin-bottom: 36px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .intro-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #63b3ed, #76e4b0, #b794f4);
+  }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 36px;
+  }
+
+  .why-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 18px 20px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    cursor: pointer;
+    transition: border-color 0.2s, transform 0.15s;
+  }
+
+  .why-card:hover {
+    border-color: rgba(99,179,237,0.4);
+    transform: translateY(-2px);
+  }
+
+  .why-icon {
+    font-size: 22px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .why-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .why-desc {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+
+  .pillars-section { margin-bottom: 36px; }
+
+  .pillar-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    padding: 0;
+    margin-bottom: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+
+  .pillar-card:hover { border-color: rgba(99,179,237,0.35); }
+
+  .pillar-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 22px;
+  }
+
+  .pillar-icon-wrap {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .pillar-name { font-size: 15px; font-weight: 500; color: var(--text); }
+  .pillar-tagline { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  .pillar-pts {
+    margin-left: auto;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--accent3);
+    background: rgba(246,173,85,0.1);
+    border: 1px solid rgba(246,173,85,0.2);
+    border-radius: 20px;
+    padding: 3px 10px;
+    white-space: nowrap;
+  }
+
+  .pillar-chevron {
+    margin-left: 10px;
+    font-size: 12px;
+    color: var(--muted);
+    transition: transform 0.25s;
+    flex-shrink: 0;
+  }
+
+  .pillar-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease, padding 0.25s;
+    padding: 0 22px;
+  }
+
+  .pillar-body.open {
+    max-height: 200px;
+    padding: 0 22px 20px;
+  }
+
+  .pillar-desc {
+    font-size: 13px;
+    color: #a0aec0;
+    line-height: 1.65;
+    margin-bottom: 10px;
+  }
+
+  .pillar-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tag {
+    font-size: 11px;
+    background: rgba(99,179,237,0.1);
+    color: var(--accent);
+    border-radius: 20px;
+    padding: 3px 10px;
+    border: 1px solid rgba(99,179,237,0.2);
+  }
+
+  .scoring-section { margin-bottom: 36px; }
+
+  .score-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .score-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 16px 12px;
+    text-align: center;
+  }
+
+  .score-stage {
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 6px;
+    font-family: 'Space Mono', monospace;
+  }
+
+  .score-pts {
+    font-size: 22px;
+    font-weight: 700;
+  }
+
+  .score-label {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  .milestone-section { margin-bottom: 36px; }
+
+  .milestone-track {
+    position: relative;
+    padding: 8px 0 20px;
+  }
+
+  .milestone-line {
+    position: absolute;
+    top: 34px;
+    left: 24px;
+    right: 24px;
+    height: 2px;
+    background: rgba(99,179,237,0.15);
+    z-index: 0;
+  }
+
+  .milestone-fill-line {
+    position: absolute;
+    top: 34px;
+    left: 24px;
+    height: 2px;
+    background: linear-gradient(90deg, #63b3ed, #76e4b0);
+    z-index: 1;
+    width: 0%;
+    transition: width 2s cubic-bezier(.22,1,.36,1) 0.3s;
+  }
+
+  .milestones {
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+    z-index: 2;
+  }
+
+  .milestone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    max-width: 78px;
+  }
+
+  .m-orb {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 2px solid rgba(99,179,237,0.25);
+    background: var(--card-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .milestone.active .m-orb {
+    border-color: var(--accent);
+    box-shadow: 0 0 14px rgba(99,179,237,0.35);
+  }
+
+  .milestone:hover .m-orb {
+    transform: scale(1.12);
+    border-color: rgba(99,179,237,0.6);
+  }
+
+  .m-label {
+    font-size: 11px;
+    color: var(--muted);
+    text-align: center;
+    font-family: 'Space Mono', monospace;
+    line-height: 1.3;
+  }
+
+  .milestone.active .m-label { color: var(--accent); }
+
+  .m-pts {
+    font-size: 10px;
+    color: var(--accent3);
+    font-family: 'Space Mono', monospace;
+  }
+
+  .milestone-info {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-top: 16px;
+    font-size: 13px;
+    color: #a0aec0;
+    line-height: 1.6;
+    min-height: 64px;
+    transition: opacity 0.2s;
+  }
+
+  .rules-section { margin-bottom: 36px; }
+
+  .rules-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .rule-row {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    padding: 14px 18px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .rule-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    background: rgba(99,179,237,0.1);
+    border: 1px solid rgba(99,179,237,0.2);
+    border-radius: 6px;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .rule-text { font-size: 13px; color: #a0aec0; line-height: 1.55; }
+  .rule-text strong { color: var(--text); font-weight: 500; }
+
+  .outcomes-section { margin-bottom: 36px; }
+
+  .outcomes-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+  }
+
+  .outcome-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 18px 16px;
+    text-align: center;
+  }
+
+  .outcome-icon { font-size: 26px; margin-bottom: 8px; }
+
+  .outcome-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 5px;
+  }
+
+  .outcome-desc { font-size: 11px; color: var(--muted); line-height: 1.5; }
+
+  .cta {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 28px 28px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 0;
+  }
+
+  .cta::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #b794f4, #63b3ed, #76e4b0);
+  }
+
+  .cta-title { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+
+  .cta-desc { font-size: 14px; color: var(--muted); line-height: 1.65; max-width: 420px; margin: 0 auto 0; }
+
+  .divider {
+    height: 1px;
+    background: rgba(99,179,237,0.1);
+    margin: 32px 0;
+  }
+
+  @media(max-width:520px){
+    .why-grid { grid-template-columns: 1fr; }
+    .score-grid { grid-template-columns: repeat(2,1fr); }
+    .outcomes-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+
+<div class="wrap">
+  <div class="stars"></div>
+
+  <div class="hero">
+    <div class="hero-badge">⚡ Mission Briefing · Classified Level 5</div>
+    <h1>The Gamification<br>Framework</h1>
+    <p class="hero-sub">Turn everyday work into an epic mission. Points, milestones, leaderboards — the mechanics that make teams unstoppable.</p>
+    <div class="xp-bar-wrap">
+      <div class="xp-label">
+        <span>Commander XP</span>
+        <span id="xp-val">0 / 1500 XP</span>
+      </div>
+      <div class="xp-track"><div class="xp-fill" id="xp-fill"></div></div>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <div class="intro-card">
+      <div class="section-label">Mission Overview</div>
+      <div class="section-title">Why gamification works</div>
+      <p class="prose" style="margin-bottom:0">Humans are wired for challenge and reward. Gamification taps into intrinsic motivators — achievement, progress, recognition — and layers on extrinsic rewards to transform routine work into purposeful competition. The result: teams that don't just do the work. They <em>want</em> to win at it.</p>
+    </div>
+
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon">🎯</div>
+        <div>
+          <div class="why-title">Sharp focus</div>
+          <div class="why-desc">Teams know exactly which goals matter and how they're scored in real time.</div>
+        </div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">📊</div>
+        <div>
+          <div class="why-title">Accountability</div>
+          <div class="why-desc">Transparent leaderboards make performance visible to everyone.</div>
+        </div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🤝</div>
+        <div>
+          <div class="why-title">Collaboration</div>
+          <div class="why-desc">Shared milestones create team identity and a reason to unite.</div>
+        </div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🔁</div>
+        <div>
+          <div class="why-title">Improvement loop</div>
+          <div class="why-desc">Continuous feedback turns iteration from a chore into a habit.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="pillars-section">
+      <div class="section-label">Core Pillars</div>
+      <div class="section-title">The six missions</div>
+      <p class="prose">Each pillar targets a specific function, assigns measurable activities, and awards XP for outcomes. Click a mission to expand it.</p>
+
+      <div id="pillars"></div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="scoring-section">
+      <div class="section-label">XP System</div>
+      <div class="section-title">How points are earned</div>
+      <p class="prose">Each activity has a tiered XP structure. Points scale with commitment — ideas are cheap, delivery is gold.</p>
+      <div class="score-grid">
+        <div class="score-card">
+          <div class="score-stage">Stage 1</div>
+          <div class="score-pts" style="color:#718096">15</div>
+          <div class="score-label">Identify</div>
+        </div>
+        <div class="score-card">
+          <div class="score-stage">Stage 2</div>
+          <div class="score-pts" style="color:#63b3ed">25</div>
+          <div class="score-label">Propose</div>
+        </div>
+        <div class="score-card">
+          <div class="score-stage">Stage 3</div>
+          <div class="score-pts" style="color:#76e4b0">50</div>
+          <div class="score-label">Qualify</div>
+        </div>
+        <div class="score-card">
+          <div class="score-stage">Stage 4</div>
+          <div class="score-pts" style="color:#f6ad55">300</div>
+          <div class="score-label">Implement</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="milestone-section">
+      <div class="section-label">Progression</div>
+      <div class="section-title">Milestone ladder</div>
+      <p class="prose">As XP accumulates, teams unlock ranks and rewards. Click any rank to learn more.</p>
+
+      <div class="milestone-track">
+        <div class="milestone-line"></div>
+        <div class="milestone-fill-line" id="m-fill-line"></div>
+        <div class="milestones" id="milestones"></div>
+      </div>
+      <div class="milestone-info" id="m-info">👆 Select a rank above to learn what it unlocks.</div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="rules-section">
+      <div class="section-label">Operational Rules</div>
+      <div class="section-title">How the game is governed</div>
+      <p class="prose">Fairness, transparency, and structure keep the game credible and the competition clean.</p>
+      <div class="rules-grid" id="rules-grid"></div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="outcomes-section">
+      <div class="section-label">Mission Outcomes</div>
+      <div class="section-title">What gets delivered</div>
+      <div class="outcomes-grid">
+        <div class="outcome-card"><div class="outcome-icon">⚡</div><div class="outcome-title">Faster delivery</div><div class="outcome-desc">Milestones align personal drive with delivery velocity</div></div>
+        <div class="outcome-card"><div class="outcome-icon">📈</div><div class="outcome-title">Higher performance</div><div class="outcome-desc">Scoring loops drive higher standards across all parameters</div></div>
+        <div class="outcome-card"><div class="outcome-icon">💡</div><div class="outcome-title">More innovation</div><div class="outcome-desc">XP for ideas rewards creativity, not just execution</div></div>
+        <div class="outcome-card"><div class="outcome-icon">🏆</div><div class="outcome-title">Ownership culture</div><div class="outcome-desc">Personal investment in scores drives natural accountability</div></div>
+        <div class="outcome-card"><div class="outcome-icon">🌐</div><div class="outcome-title">Team cohesion</div><div class="outcome-desc">Shared missions build identity that outlasts any sprint</div></div>
+        <div class="outcome-card"><div class="outcome-icon">🎖</div><div class="outcome-title">Winning mindset</div><div class="outcome-desc">The habit of excellence becomes embedded in team DNA</div></div>
+      </div>
+    </div>
+
+    <div class="cta">
+      <div class="cta-title">Ready to build your framework?</div>
+      <p class="cta-desc">Define your parameters, assign XP values, set milestones, and launch a leaderboard. The night is dark and full of terrors — but the scoreboard is lit.</p>
+    </div>
+
+  </div>
+</div>
+
+<script>
+const pillars = [
+  { icon:'🚀', color:'rgba(99,179,237,0.15)', pts:'Up to 300 XP', name:'Growth', tag:'Expand your universe', desc:'Incentivises teams to explore new technologies, identify new domains, and grow the footprint of services. Points scale from identifying an opportunity all the way to implementation.', tags:['New systems explored','Scope expansion','New domains'] },
+  { icon:'⚙️', color:'rgba(118,228,176,0.12)', pts:'Up to 300 XP', name:'Automation', tag:'Break the chains', desc:'Rewards reduction in manual effort, streamlining repetitive processes, and driving down ticket volumes. The goal: free human capacity for higher-value work.', tags:['Manual effort reduction','Ticket reduction','Process automation'] },
+  { icon:'💡', color:'rgba(183,148,244,0.12)', pts:'Up to 100 XP', name:'Innovation', tag:'Forge new worlds', desc:'Beyond automation — using technology to create more efficient organisations and unlock new opportunities. Includes reengineering services and institutionalising creative problem-solving.', tags:['Business benefit','Process reengineering','Custom components'] },
+  { icon:'⭐', color:'rgba(246,173,85,0.12)', pts:'Up to 100 XP', name:'Recognition', tag:'Earn your stars', desc:'Actions speak louder than words. Captures formal client recognition, internal peer appreciation, and user satisfaction ratings. All genuine recognitions are validated before XP is awarded.', tags:['Client quotes','Internal appreciation','User ratings'] },
+  { icon:'📡', color:'rgba(252,129,129,0.12)', pts:'Up to 150 XP', name:'Training', tag:'Level up your skills', desc:'A team that stops learning stops growing. Rewards full attendance at trainings, pursuit of certifications, and ongoing skill development. Business-critical certs carry higher XP.', tags:['Training attendance','Certifications','Skill development'] },
+  { icon:'🛡️', color:'rgba(99,179,237,0.08)', pts:'−10 XP/month', name:'Compliance', tag:'Guard the perimeter', desc:'Compliance is non-negotiable. Teams must adhere to time-tracking and administrative norms. Unlike other pillars, compliance is penalty-driven — lapses result in XP deductions.', tags:['TMS compliance','Clarity norms','Timecard adherence'] },
+];
+
+const pEl = document.getElementById('pillars');
+pillars.forEach((p, i) => {
+  pEl.innerHTML += `<div class="pillar-card" id="pc${i}" onclick="togglePillar(${i})">
+    <div class="pillar-header">
+      <div class="pillar-icon-wrap" style="background:${p.color}">${p.icon}</div>
+      <div>
+        <div class="pillar-name">${p.name}</div>
+        <div class="pillar-tagline">${p.tag}</div>
+      </div>
+      <div class="pillar-pts">${p.pts}</div>
+      <div class="pillar-chevron" id="chev${i}">▼</div>
+    </div>
+    <div class="pillar-body" id="pb${i}">
+      <p class="pillar-desc">${p.desc}</p>
+      <div class="pillar-tags">${p.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+    </div>
+  </div>`;
+});
+
+function togglePillar(i) {
+  const body = document.getElementById('pb'+i);
+  const chev = document.getElementById('chev'+i);
+  const open = body.classList.toggle('open');
+  chev.style.transform = open ? 'rotate(180deg)' : '';
+}
+
+const milestones = [
+  { icon:'🐺', label:'Scout', pts:'200', info:'First milestone unlocked. Team earns public recognition on the internal leaderboard and a special Scout badge on their profile.' },
+  { icon:'🔮', label:'Sentinel', pts:'500', info:'Mid-tier milestone. Teams gain priority access to new project briefs and earn a Sentinel digital badge shared across comms channels.' },
+  { icon:'👁️', label:'Oracle', pts:'750', info:'Oracle rank signals deep expertise. Teams at this level receive a spotlight feature in the monthly all-hands and are nominated for innovation awards.' },
+  { icon:'⚔️', label:'Vanguard', pts:'1000', info:'Vanguard teams are recognised as top performers. They receive exclusive goodies, a management shoutout, and early access to strategic initiatives.' },
+  { icon:'🐉', label:'Champion', pts:'1250', info:'Near the top. Champion teams are celebrated with a formal customer recognition event and a premium reward package for the whole squad.' },
+  { icon:'👑', label:'Commander', pts:'1500', info:'The ultimate rank. Commanders are immortalised on the Wall of Fame, receive the highest-tier reward package, and are featured across all company media channels.' },
+];
+
+const mEl = document.getElementById('milestones');
+const mInfo = document.getElementById('m-info');
+let activeMilestone = -1;
+
+milestones.forEach((m, i) => {
+  mEl.innerHTML += `<div class="milestone" id="ms${i}" onclick="selectMilestone(${i})">
+    <div class="m-orb">${m.icon}</div>
+    <div class="m-label">${m.label}</div>
+    <div class="m-pts">${m.pts}</div>
+  </div>`;
+});
+
+function selectMilestone(i) {
+  milestones.forEach((_, j) => {
+    document.getElementById('ms'+j).classList.toggle('active', j === i);
+  });
+  mInfo.innerHTML = `<strong style="color:var(--text)">${milestones[i].icon} ${milestones[i].label} (${milestones[i].pts} XP)</strong><br>${milestones[i].info}`;
+  const pct = ((i+1) / milestones.length) * 100;
+  document.getElementById('m-fill-line').style.width = pct+'%';
+  activeMilestone = i;
+}
+
+const rules = [
+  { title:'Team-based competition', desc:'Teams are organised into competing squads, each racing to accumulate maximum XP across all pillars.' },
+  { title:'Weekly evidence submission', desc:'Team leads submit performance evidence — emails, documents — in a shared tracker every Friday.' },
+  { title:'Management mentors', desc:'Each team has a management representative as mentor to ensure fair, transparent conduct throughout the game.' },
+  { title:'Regular jury evaluation', desc:'A jury reviews performance weekly and monthly, consulting customers where relevant before finalising scores.' },
+  { title:'Monday leaderboard drops', desc:'Standings are published every Monday. Everyone sees where every squad stands, keeping competition live and visible.' },
+  { title:'Monthly rewards', desc:'Active participants have regular opportunities to win recognition, goodies, and meaningful incentives throughout the season.' },
+  { title:'Twists and surprises', desc:'The game is designed to stay fresh. Periodic changes, bonus challenges, and curveballs keep every team on their toes.' },
+  { title:'Special recognition', desc:'Winners are highlighted on internal talent pages and customer media — amplifying the prestige of each achievement.' },
+];
+
+const rEl = document.getElementById('rules-grid');
+rules.forEach((r, i) => {
+  rEl.innerHTML += `<div class="rule-row">
+    <div class="rule-num">${String(i+1).padStart(2,'0')}</div>
+    <div class="rule-text"><strong>${r.title}.</strong> ${r.desc}</div>
+  </div>`;
+});
+
+setTimeout(() => {
+  document.getElementById('xp-fill').style.width = '62%';
+  document.getElementById('xp-val').textContent = '930 / 1500 XP';
+}, 300);
+</script>
